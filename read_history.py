@@ -1,4 +1,5 @@
-import json
+import sqlite3 as sql
+from pathlib import Path
 
 # These totals are for the URL the user selects.
 total_checks = 0
@@ -7,18 +8,16 @@ successful_duration_total = 0
 
 # The set keeps each URL once for the menu. The list keeps every check for the report.
 saved_urls = set()
-all_results = []
 
-try:
-    with open("run_history.jsonl", "r") as file:
-        for line in file:
-            # Each JSON line contains the list of results from one run.
-            run_results = json.loads(line)
-            for result in run_results:
-                saved_urls.add(result['url'])
-                all_results.append(result)
-except FileNotFoundError:
+if not Path("monitor.db").is_file():
     raise SystemExit('No saved history yet. Run check_endpoint.py first.')
+
+connection = sql.connect("monitor.db")
+connection.row_factory = sql.Row
+all_results = connection.execute("SELECT url, ok, check_duration FROM checks ORDER BY id").fetchall()
+connection.close()
+for result in all_results:
+    saved_urls.add(result["url"])
 
 if not saved_urls:
     raise SystemExit('No saved checks yet. Run check_endpoint.py first.')
