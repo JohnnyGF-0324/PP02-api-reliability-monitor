@@ -48,9 +48,17 @@ def check_endpoint(page_url):
             'message': "Request timed out."
         }
 
-
 # These test URLs exercise a successful response, a DNS failure, and a 404.
-url_list = ['https://www.python.org', 'https://does-not-exist.invalid', 'https://www.python.org/this-page-should-not-exist-12345/']
+connection = sql.connect("monitor.db")
+create_endpoints_sql = '''CREATE TABLE IF NOT EXISTS endpoints(id INTEGER PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL UNIQUE)'''
+connection.execute(create_endpoints_sql)
+rows = connection.execute("SELECT url FROM endpoints ORDER BY id").fetchall()
+connection.close()
+url_list = []
+for row in rows:
+    url_list.append(row[0])
+if not url_list:
+    raise SystemExit('No endpoints registered. Register an endpoint before running checks.')
 
 success_count = 0
 failure_count = 0
