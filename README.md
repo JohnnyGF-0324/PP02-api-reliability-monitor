@@ -24,7 +24,7 @@ Choose a URL by number to see how many checks succeeded, the success rate, and t
 
 ## Output files
 
-- `latest_run.json` contains the results from the most recent run.
-- `run_history.jsonl` keeps past results, with one line per run.
+- `monitor.db` stores the full check history in SQLite. `read_history.py` uses it to build reports.
+- `latest_run.json` contains a snapshot of the most recent run.
 
 Both files are generated locally and ignored by Git.

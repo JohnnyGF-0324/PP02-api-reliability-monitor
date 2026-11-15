@@ -85,10 +85,6 @@ print(f'Summary: {success_count} successful, {failure_count} failed.')
 with open("latest_run.json", "w") as file:
     json.dump(results, file, indent=2)
 
-# Append the whole run as one JSON line. The newline separates it from the next run.
-with open("run_history.jsonl", "a") as file:
-    file.write(json.dumps(results) + '\n')
-
 connection = sql.connect("monitor.db")
 create_table_sql = '''CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, url TEXT, checked_at TEXT, ok INTEGER, status_code INTEGER, check_duration REAL, message TEXT)'''
 
