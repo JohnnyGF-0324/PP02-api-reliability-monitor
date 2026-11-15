@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Reliability Monitor</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+    <h1>API Reliability Monitor</h1>
+    <p>Latest results for your registered endpoints.</p>
+    <dl class="run-summary">
+        <div>
+            <dt>Endpoints checked</dt>
+            <dd>3</dd>
+        </div>
+        <div>
+            <dt>Successful</dt>
+            <dd>2</dd>
+        </div>
+        <div>
+            <dt>Failed</dt>
+            <dd>1</dd>
+        </div>
+    </dl>
+    <h2>Latest checks</h2>
+    <label>
+        <input type="checkbox" id="failed-only">
+        Show failed checks only
+    </label>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Endpoint</th>
+                <th scope="col">Result</th>
+                <th scope="col">Check duration</th>
+            </tr>
+        </thead>
+        <tbody id="check-rows">
+            <tr>
+                <td>Python homepage</td>
+                <td><span class="status-badge status-success">200 OK</span></td>
+                <td>71.5 ms</td>
+            </tr>
+            <tr>
+                <td>Example site</td>
+                <td><span class="status-badge status-failed">Certificate verification failed</span></td>
+                <td>58.1 ms</td>
+            </tr>
+            <tr>
+                <td>Python Docs</td>
+                <td><span class="status-badge status-success">200 OK</span></td>
+                <td>85.8 ms</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

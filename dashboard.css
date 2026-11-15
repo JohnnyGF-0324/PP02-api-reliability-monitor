@@ -1,0 +1,67 @@
+body {
+    font-family: Inter, system-ui, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #172033;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dce2ea;
+}
+
+th {
+    background-color: #eef2f7;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.status-success {
+    background-color: #e8f5ee;
+    color: #14633e;
+}
+
+.status-failed {
+    background-color: #fef0ee;
+    color: #b42318;
+}
+
+.run-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.run-summary > div {
+    padding: 16px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+}
+
+.run-summary dd {
+    margin: 4px 0 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.table-scroll table {
+    min-width: 500px;
+}
