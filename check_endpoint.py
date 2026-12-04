@@ -52,12 +52,12 @@ def check_endpoint(page_url):
 connection = sql.connect("monitor.db")
 create_endpoints_sql = '''CREATE TABLE IF NOT EXISTS endpoints(id INTEGER PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL UNIQUE)'''
 connection.execute(create_endpoints_sql)
-rows = connection.execute("SELECT url FROM endpoints ORDER BY id").fetchall()
+rows = connection.execute("SELECT url, name FROM endpoints ORDER BY id").fetchall()
 connection.close()
 url_list = []
 for row in rows:
     url_list.append(row[0])
-if not url_list:
+if not rows:
     raise SystemExit('No endpoints registered. Register an endpoint before running checks.')
 
 success_count = 0
@@ -67,7 +67,7 @@ results = []
 # Capture the batch start time once so all checks in this run share a UTC timestamp.
 run_timestamp = d.now(tz.utc).isoformat()
 
-for url in url_list:
+for url, name in rows:
     # Measure the full check and convert the elapsed time from seconds to milliseconds.
     request_time = t.perf_counter()
     result = check_endpoint(url)
@@ -77,6 +77,7 @@ for url in url_list:
     # Attach the URL, duration, and batch timestamp before saving the result.
     result['check_duration'] = check_duration
     result['url'] = url
+    result['name'] = name
     result['checked_at'] = run_timestamp
     results.append(result)
 
