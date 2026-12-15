@@ -1,5 +1,7 @@
 const failedOnly = document.querySelector("#failed-only");
 const errorMessage = document.querySelector("#error-message");
+const loadingMessage = document.querySelector("#loading-message");
+const emptyMessage = document.querySelector("#empty-message");
 
 failedOnly.addEventListener("change", () => {
     const checkRows = document.querySelectorAll("#check-rows tr");
@@ -17,6 +19,14 @@ async function loadLatestRun() {
             throw new Error(`HTTP error: ${freshResponse.status}`);
         }
         const checks = await freshResponse.json();
+        if (checks.length === 0) {
+            emptyMessage.hidden = false;
+            document.querySelector("#endpoints-checked").textContent = 0;
+            document.querySelector("#successful-checks").textContent = 0;
+            document.querySelector("#failed-checks").textContent = 0;
+            return;
+        }
+
         let successfulCount = 0;
         for (const check of checks) {
             if (check.ok) {
@@ -46,10 +56,13 @@ async function loadLatestRun() {
 
         document.querySelector("#failed-checks").textContent = failedCount;
         document.querySelector("#endpoints-checked").textContent = checks.length;
+        failedOnly.disabled = false;
     } catch (error) {
         errorMessage.textContent = "Unable to load the latest monitoring results.";
         errorMessage.hidden = false;
         console.error(error);
+    } finally {
+        loadingMessage.hidden = true;
     }
 }
 

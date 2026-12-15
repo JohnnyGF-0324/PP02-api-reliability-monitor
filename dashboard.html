@@ -11,23 +11,28 @@
     <h1>API Reliability Monitor</h1>
     <p>Latest results for your registered endpoints.</p>
     <p id="error-message" hidden role="alert"></p>
+    <p id="loading-message" role="status">Loading monitoring results...</p>
+    <p id="empty-message" hidden role="status">
+        No monitoring results available. Run the endpoint checker to generate results.
+    </p>
+    
     <dl class="run-summary">
         <div>
             <dt>Endpoints checked</dt>
-            <dd id="endpoints-checked">3</dd>
+            <dd id="endpoints-checked">—</dd>
         </div>
         <div>
             <dt>Successful</dt>
-            <dd id="successful-checks">2</dd>
+            <dd id="successful-checks">—</dd>
         </div>
         <div>
             <dt>Failed</dt>
-            <dd id="failed-checks">1</dd>
+            <dd id="failed-checks">—</dd>
         </div>
     </dl>
     <h2>Latest checks</h2>
     <label>
-        <input type="checkbox" id="failed-only">
+        <input type="checkbox" id="failed-only" disabled>
         Show failed checks only
     </label>
     <table>
