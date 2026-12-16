@@ -1,9 +1,10 @@
-import urllib.request as r
-import urllib.error as e
-import time as t
-from datetime import datetime as d, timezone as tz
 import json
 import sqlite3 as sql
+import time as t
+import urllib.error as e
+import urllib.request as r
+from datetime import datetime as d
+from datetime import timezone as tz
 
 
 def check_endpoint(page_url):
@@ -65,7 +66,7 @@ failure_count = 0
 results = []
 
 # Capture the batch start time once so all checks in this run share a UTC timestamp.
-run_timestamp = d.now(tz.utc).isoformat()
+run_timestamp = d.now(tz.utc).isoformat()  # noqa: UP017
 
 for url, name in rows:
     # Measure the full check and convert the elapsed time from seconds to milliseconds.

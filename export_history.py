@@ -1,7 +1,6 @@
-import sqlite3 as sql
 import json
+import sqlite3 as sql
 from pathlib import Path
-
 
 if not Path("monitor.db").is_file():
     raise SystemExit('No saved history yet. Run check_endpoint.py first.')
