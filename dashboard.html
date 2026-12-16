@@ -15,7 +15,7 @@
     <p id="empty-message" hidden role="status">
         No monitoring results available. Run the endpoint checker to generate results.
     </p>
-    
+
     <dl class="run-summary">
         <div>
             <dt>Endpoints checked</dt>
@@ -47,5 +47,39 @@
             
         </tbody>
     </table>
+    <section id="history-section">
+
+        <h2>Historical performance</h2>
+        
+        <label for="endpoint-select">Select an endpoint</label>
+        <select id="endpoint-select" disabled>
+            <option value="">Choose an endpoint</option>
+        </select>
+
+        <p id="history-loading" role="status">
+            Loading historical data...
+        </p>
+
+        <p id="history-error" hidden role="alert"></p>
+
+        <p id="history-empty" hidden role="status">
+            No historical monitoring data available.
+        </p>
+
+        <dl class="run-summary" id="history-summary" hidden>
+            <div>
+                <dt>Total checks</dt>
+                <dd id="history-total">—</dd>
+            </div>
+            <div>
+                <dt>Success rate</dt>
+                <dd id="history-success-rate">—</dd>
+            </div>
+            <div>
+                <dt>average successful response time</dt>
+                <dd id="history-average-duration">—</dd>
+            </div>
+        </dl>
+    </section>
 </body>
 </html>

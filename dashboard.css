@@ -65,3 +65,27 @@ th {
 .table-scroll table {
     min-width: 500px;
 }
+
+.run-summary[hidden] {
+    display: none;
+}
+
+#history-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #dce2ea;
+}
+
+#endpoint-select {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 6px;
+    font: inherit;
+    color: inherit;
+    background-color: white;
+    box-sizing: border-box;
+}

@@ -2,6 +2,13 @@ const failedOnly = document.querySelector("#failed-only");
 const errorMessage = document.querySelector("#error-message");
 const loadingMessage = document.querySelector("#loading-message");
 const emptyMessage = document.querySelector("#empty-message");
+const endpointSelect = document.querySelector("#endpoint-select");
+const historyLoading = document.querySelector("#history-loading");
+const historyError = document.querySelector("#history-error");
+const historyEmpty =document.querySelector("#history-empty");
+const historySummary =document.querySelector("#history-summary");
+
+let historyData = [];
 
 failedOnly.addEventListener("change", () => {
     const checkRows = document.querySelectorAll("#check-rows tr");
@@ -67,3 +74,48 @@ async function loadLatestRun() {
 }
 
 loadLatestRun();
+
+async function loadHistory() {
+    try {
+        const response = await fetch("history.json");
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        historyData = await response.json();
+
+        if (!Array.isArray(historyData)) {
+            throw new Error("Invalid historical data format");
+        }
+
+        if (historyData.length === 0) {
+            historyEmpty.hidden = false;
+            return;
+        }
+
+        const uniqueEndpoints = new Set();
+
+        for (const record of historyData) {
+            uniqueEndpoints.add(record.url);
+        }
+
+        for (const url of uniqueEndpoints) {
+            const option = document.createElement("option");
+            option.value = url;
+            option.textContent = url;
+            endpointSelect.append(option);
+        }
+
+        endpointSelect.disabled = false;
+
+    } catch (error) {
+        historyError.textContent = "Unable to load historical monitoring data.";
+        historyError.hidden = false;
+        console.error(error);
+    } finally {
+        historyLoading.hidden = true;
+    }
+}
+
+loadHistory();
