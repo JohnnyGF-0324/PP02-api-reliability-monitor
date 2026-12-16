@@ -3,3 +3,4 @@ run_history.jsonl
 monitor.db
 monitor_demo.db
 sqlite_demo.py
+history.json
