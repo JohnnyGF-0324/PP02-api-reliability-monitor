@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>API Reliability Monitor</title>
     <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
     <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -76,10 +77,26 @@
                 <dd id="history-success-rate">—</dd>
             </div>
             <div>
-                <dt>average successful response time</dt>
+                <dt>Average successful response time</dt>
                 <dd id="history-average-duration">—</dd>
             </div>
         </dl>
+        <div id="chart-container" hidden>
+            <h3>Response time history</h3>
+
+            <p id="chart-empty" hidden role="status">
+                No successful checks recorded for this endpoint yet.
+                Response times will appear here after the first successful check.
+            </p>
+
+            <div class="chart-wrapper">
+                <canvas
+                    id="response-time-chart"
+                    role="img"
+                    aria-label="Historical response times for the selected endpoint">
+                </canvas>
+            </div>
+        </div>
     </section>
 </body>
 </html>

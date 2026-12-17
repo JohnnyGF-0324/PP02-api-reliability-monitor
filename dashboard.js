@@ -5,10 +5,15 @@ const emptyMessage = document.querySelector("#empty-message");
 const endpointSelect = document.querySelector("#endpoint-select");
 const historyLoading = document.querySelector("#history-loading");
 const historyError = document.querySelector("#history-error");
-const historyEmpty =document.querySelector("#history-empty");
-const historySummary =document.querySelector("#history-summary");
+const historyEmpty = document.querySelector("#history-empty");
+const historySummary = document.querySelector("#history-summary");
+const chartContainer = document.querySelector("#chart-container");
+const chartCanvas = document.querySelector("#response-time-chart");
+const chartEmpty = document.querySelector("#chart-empty");
+const chartWrapper = document.querySelector(".chart-wrapper");
 
 let historyData = [];
+let responseTimeChart = null;
 
 failedOnly.addEventListener("change", () => {
     const checkRows = document.querySelectorAll("#check-rows tr");
@@ -125,6 +130,7 @@ endpointSelect.addEventListener("change", () => {
 
     if (selectedUrl === "") {
         historySummary.hidden = true;
+        chartContainer.hidden = true;
         return;
     }
 
@@ -156,10 +162,75 @@ endpointSelect.addEventListener("change", () => {
 
         const averageDuration = totatDuration / successfulChecks.length;
 
-        averageDurationElement.textContent = averageDuration.toFixed(1) + "ms";
+        averageDurationElement.textContent = averageDuration.toFixed(1) + " ms";
     } else {
         averageDurationElement.textContent = "N/A";
     }
 
     historySummary.hidden = false;
+
+    const chartLabels = endpointHistory.map(
+        record => new Date(record.checked_at).toLocaleString()
+    );
+
+    const chartDurations = endpointHistory.map(
+        record => record.ok ? record.check_duration : null
+    );
+
+    if (responseTimeChart !== null) {
+        responseTimeChart.destroy();
+        responseTimeChart = null;
+    }
+
+    chartContainer.hidden = false;
+    
+    if (successfulChecks.length === 0) {
+        chartEmpty.hidden = false;
+        chartWrapper.hidden = true;
+        return;
+    }
+
+    chartEmpty.hidden = true;
+    chartWrapper.hidden = false;
+
+    responseTimeChart = new Chart(chartCanvas, {
+        type: "line",
+        data: {
+            labels: chartLabels,
+            datasets: [
+                {
+                    label: "Response time (ms)",
+                    data: chartDurations,
+                    borderColor: "#2563eb",
+                    backgroundColor: "#2563eb",
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    tension: 0,
+                    spanGaps: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Response time (ms)"
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Check date and time"
+                    },
+                    ticks: {
+                        maxTicksLimits: 8
+                    }
+                }
+            }
+        }
+    });
 });

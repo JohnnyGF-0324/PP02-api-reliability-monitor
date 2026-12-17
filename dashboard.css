@@ -89,3 +89,30 @@ th {
     background-color: white;
     box-sizing: border-box;
 }
+
+#chart-container {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+}
+
+#chart-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+#chart-empty {
+    padding: 32px 16px;
+    text-align: center;
+    color: #64748b;
+    background-color: #f8fafc;
+    border-radius: 6px;
+    line-height: 1.6;
+}
