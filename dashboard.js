@@ -119,3 +119,47 @@ async function loadHistory() {
 }
 
 loadHistory();
+
+endpointSelect.addEventListener("change", () => {
+    const selectedUrl = endpointSelect.value;
+
+    if (selectedUrl === "") {
+        historySummary.hidden = true;
+        return;
+    }
+
+    const endpointHistory = historyData.filter(
+        record => record.url === selectedUrl
+    );
+
+    const totalChecks = endpointHistory.length;
+    
+    const successfulChecks = endpointHistory.filter(
+        record => record.ok
+    );
+
+    const successRate = (successfulChecks.length / totalChecks) * 100;
+
+    document.querySelector("#history-total").textContent = totalChecks;
+
+    document.querySelector("#history-success-rate").textContent = successRate.toFixed(1) + "%";
+
+    const averageDurationElement = document.querySelector(
+        "#history-average-duration"
+    )
+
+    if (successfulChecks.length > 0) {
+        const totatDuration = successfulChecks.reduce(
+            (total, record) => total + record.check_duration,
+            0
+        );
+
+        const averageDuration = totatDuration / successfulChecks.length;
+
+        averageDurationElement.textContent = averageDuration.toFixed(1) + "ms";
+    } else {
+        averageDurationElement.textContent = "N/A";
+    }
+
+    historySummary.hidden = false;
+});
