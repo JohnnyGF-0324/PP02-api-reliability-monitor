@@ -169,13 +169,10 @@ endpointSelect.addEventListener("change", () => {
 
     historySummary.hidden = false;
 
-    const chartLabels = endpointHistory.map(
-        record => new Date(record.checked_at).toLocaleString()
-    );
-
-    const chartDurations = endpointHistory.map(
-        record => record.ok ? record.check_duration : null
-    );
+    const chartData = endpointHistory.map(record => ({
+        x: new Date(record.checked_at).getTime(),
+        y: record.ok ? record.check_duration : null
+    }));
 
     if (responseTimeChart !== null) {
         responseTimeChart.destroy();
@@ -196,15 +193,21 @@ endpointSelect.addEventListener("change", () => {
     responseTimeChart = new Chart(chartCanvas, {
         type: "line",
         data: {
-            labels: chartLabels,
             datasets: [
                 {
                     label: "Response time (ms)",
-                    data: chartDurations,
+                    data: chartData,
                     borderColor: "#2563eb",
                     backgroundColor: "#2563eb",
                     borderWidth: 2,
                     pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: "#ffffff",
+                    pointBorderColor: "#2563eb",
+                    pointBorderWidth: 2,
+                    pointHoverBackgroundColor: "#2563eb",
+                    pointHoverBorderColor: "#ffffff",
+                    pointHoverBorderWidth: 2,
                     tension: 0,
                     spanGaps: false
                 }
@@ -213,6 +216,31 @@ endpointSelect.addEventListener("change", () => {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+            plugins:{
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: "#172033",
+                    titleColor: "#ffffff",
+                    bodyColor: "#ffffff",
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: false,
+                    callbacks: {
+                        title: itmes => {
+                            return new Date(itmes[0].parsed.x).toLocaleString("en-GB");
+                        },
+                        label: context => {
+                            return `Response time: ${context.parsed.y.toFixed(1)} ms`;
+                        }
+                    }
+                }
+            },
             scales: {
                 y: {
                     beginAtZero: true,
@@ -222,12 +250,22 @@ endpointSelect.addEventListener("change", () => {
                     }
                 },
                 x: {
+                    type: "linear",
                     title: {
                         display: true,
                         text: "Check date and time"
                     },
                     ticks: {
-                        maxTicksLimits: 8
+                        maxTicksLimit: 8,
+                        maxRotation: 0,
+                        callback: value => {
+                            return new Date(value).toLocaleString("en-GB", {
+                                day: "2-digit",
+                                month: "short",
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            });
+                        }
                     }
                 }
             }
